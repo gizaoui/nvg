@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="107d3710-bf41-46cb-bcc8-2937b8b5ac21" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/03/src/main/java/main/ActionStepController.java" beforeDir="false" afterPath="$PROJECT_DIR$/03/src/main/java/main/ActionStepController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/03/src/main/resources/main/ActionStepController.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/03/src/main/resources/main/ActionStepController.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
