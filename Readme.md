@@ -1,5 +1,13 @@
 # NVG
 
+
+qemu-system-x86_64 \
+  -enable-kvm -m 2G -smp 2 \
+  -drive file=disque.qcow2,format=qcow2 \
+  -vnc 127.0.0.1:1,share=force-shared \
+  -display none
+
+
 ```bash
 git log --oneline -n 10 --reflog
 git checkout f48839f
