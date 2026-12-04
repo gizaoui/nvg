@@ -4,106 +4,103 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="main.ActionStepController">
+<VBox xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="main.ActionStepController">
 
-    <top>
-        <GridPane style="-fx-padding: 5 0 0 0;">
-            <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10" percentWidth="12"/>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10"/>
-            </columnConstraints>
-            <Label fx:id="actionIndexLabel" GridPane.halignment="CENTER"
-                   style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 5 0 5 0;"/>
-            <Label fx:id="title" text="ActionName - StepName" GridPane.columnIndex="1" GridPane.halignment="CENTER"
-                   style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 5 0 5 0;"/>
-        </GridPane>
-    </top>
+    <!-- En-tête -->
+    <GridPane style="-fx-padding: 5 0 0 0;">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10" percentWidth="12"/>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10"/>
+        </columnConstraints>
+        <Label fx:id="actionIndexLabel" GridPane.halignment="CENTER"
+               style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 5 0 5 0;"/>
+        <Label fx:id="title" text="ActionName - StepName" GridPane.columnIndex="1" GridPane.halignment="CENTER"
+               style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-padding: 5 0 5 0;"/>
+    </GridPane>
 
-    <center>
-        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+    <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
 
-            <!-- Onglet Info -->
-            <Tab fx:id="infoTab" text="Info">
-                <GridPane hgap="10" vgap="10" style="-fx-padding: 5 10 0 10;">
+        <!-- Onglet Info -->
+        <Tab fx:id="infoTab" text="Info">
+            <GridPane hgap="10" vgap="10" style="-fx-padding: 5 10 0 10;">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="115" prefWidth="115" maxWidth="115"/>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="50"/>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="50" maxWidth="50"/>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="50"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints prefHeight="30"/>
+                    <RowConstraints prefHeight="30"/>
+                    <RowConstraints prefHeight="30"/>
+                    <RowConstraints prefHeight="30"/>
+                    <RowConstraints prefHeight="30"/>
+                </rowConstraints>
+
+                <Label text="Sut"/>
+                <Label fx:id="robot" text="RobotName" GridPane.columnIndex="1" GridPane.columnSpan="3"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Type" GridPane.rowIndex="1"/>
+                <Label fx:id="type" text="ActionType" GridPane.columnIndex="1" GridPane.columnSpan="3"
+                       GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+
+                <Label text="Number of actions" GridPane.rowIndex="2"/>
+                <Label text="2" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="First action index" GridPane.rowIndex="3"/>
+                <Label text="0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Last action index" GridPane.rowIndex="4"/>
+                <Label text="1" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Name" GridPane.rowIndex="5"/>
+                <TextField fx:id="inputName" GridPane.columnIndex="1" GridPane.columnSpan="3"
+                           GridPane.rowIndex="5">
+                    <GridPane.margin><Insets right="7"/></GridPane.margin>
+                </TextField>
+
+                <Label text="Index" GridPane.rowIndex="6"/>
+                <Spinner fx:id="index" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <Label text="Delay" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6"/>
+                <Spinner fx:id="delay" editable="true" GridPane.columnIndex="3" GridPane.rowIndex="6"/>
+
+                <Label text="Comment field : " GridPane.columnSpan="4" GridPane.rowIndex="7"/>
+                <TextArea fx:id="comment" prefHeight="200" GridPane.columnSpan="4" GridPane.rowIndex="8">
+                    <GridPane.margin><Insets bottom="10"/></GridPane.margin>
+                </TextArea>
+            </GridPane>
+        </Tab>
+
+        <!-- Onglet Condition -->
+        <Tab fx:id="conditionTab" text="Cond. (None)">
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+                <GridPane fx:id="conditionGrid" alignment="CENTER" hgap="5" vgap="5"
+                          style="-fx-padding: 5;">
                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="115" prefWidth="115" maxWidth="115"/>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="50"/>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="50" maxWidth="50"/>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="50"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="40"/>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="125"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="60"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="75"/>
                     </columnConstraints>
                     <rowConstraints>
-                        <RowConstraints prefHeight="30"/>
-                        <RowConstraints prefHeight="30"/>
-                        <RowConstraints prefHeight="30"/>
-                        <RowConstraints prefHeight="30"/>
-                        <RowConstraints prefHeight="30"/>
+                        <RowConstraints minHeight="40" prefHeight="40" maxHeight="40" vgrow="SOMETIMES"/>
                     </rowConstraints>
 
-                    <Label text="Sut"/>
-                    <Label fx:id="robot" text="RobotName" GridPane.columnIndex="1" GridPane.columnSpan="3"
-                           style="-fx-font-weight: bold;"/>
-
-                    <Label text="Type" GridPane.rowIndex="1"/>
-                    <Label fx:id="type" text="ActionType" GridPane.columnIndex="1" GridPane.columnSpan="3"
-                           GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
-
-                    <Label text="Number of actions" GridPane.rowIndex="2"/>
-                    <Label text="2" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2"
-                           style="-fx-font-weight: bold;"/>
-
-                    <Label text="First action index" GridPane.rowIndex="3"/>
-                    <Label text="0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3"
-                           style="-fx-font-weight: bold;"/>
-
-                    <Label text="Last action index" GridPane.rowIndex="4"/>
-                    <Label text="1" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4"
-                           style="-fx-font-weight: bold;"/>
-
-                    <Label text="Name" GridPane.rowIndex="5"/>
-                    <TextField fx:id="inputName" GridPane.columnIndex="1" GridPane.columnSpan="3"
-                               GridPane.rowIndex="5">
-                        <GridPane.margin><Insets right="7"/></GridPane.margin>
-                    </TextField>
-
-                    <Label text="Index" GridPane.rowIndex="6"/>
-                    <Spinner fx:id="index" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-                    <Label text="Delay" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6"/>
-                    <Spinner fx:id="delay" editable="true" GridPane.columnIndex="3" GridPane.rowIndex="6"/>
-
-                    <Label text="Comment field : " GridPane.columnSpan="4" GridPane.rowIndex="7"/>
-                    <TextArea fx:id="comment" prefHeight="200" GridPane.columnSpan="4" GridPane.rowIndex="8">
-                        <GridPane.margin><Insets bottom="10"/></GridPane.margin>
-                    </TextArea>
+                    <Label text="Type"/>
+                    <ComboBox fx:id="typeComboBox" maxWidth="Infinity" GridPane.columnIndex="1"
+                              GridPane.hgrow="ALWAYS">
+                        <GridPane.margin><Insets left="5" right="5"/></GridPane.margin>
+                    </ComboBox>
+                    <Label fx:id="maxTriesLabel" text="MaxTries" visible="false" GridPane.columnIndex="2"/>
+                    <Spinner fx:id="maxTriesSpinner" editable="true" visible="false" GridPane.columnIndex="3"/>
                 </GridPane>
-            </Tab>
+            </ScrollPane>
+        </Tab>
 
-            <!-- Onglet Condition -->
-            <Tab fx:id="conditionTab" text="Cond. (None)">
-                <ScrollPane fitToWidth="true" fitToHeight="true">
-                    <GridPane fx:id="conditionGrid" alignment="CENTER" hgap="5" vgap="5"
-                              style="-fx-padding: 5;">
-                        <columnConstraints>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="40"/>
-                            <ColumnConstraints hgrow="ALWAYS" minWidth="125"/>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="60"/>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="75"/>
-                        </columnConstraints>
-                        <rowConstraints>
-                            <RowConstraints minHeight="40" prefHeight="40" maxHeight="40" vgrow="SOMETIMES"/>
-                        </rowConstraints>
-
-                        <Label text="Type"/>
-                        <ComboBox fx:id="typeComboBox" maxWidth="Infinity" GridPane.columnIndex="1"
-                                  GridPane.hgrow="ALWAYS">
-                            <GridPane.margin><Insets left="5" right="5"/></GridPane.margin>
-                        </ComboBox>
-                        <Label fx:id="maxTriesLabel" text="MaxTries" visible="false" GridPane.columnIndex="2"/>
-                        <Spinner fx:id="maxTriesSpinner" editable="true" visible="false" GridPane.columnIndex="3"/>
-                    </GridPane>
-                </ScrollPane>
-            </Tab>
-
-        </TabPane>
-    </center>
-</BorderPane>
+    </TabPane>
+</VBox>
