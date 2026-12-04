@@ -2,4 +2,5 @@ rootProject.name = 'javafx'
 
 include '01'
 include '02'
+include '03'
 include 'main'
