@@ -146,16 +146,6 @@
                     </content>
                 </Tab>
 
-                <!-- Onglet Position -->
-                <Tab fx:id="positionTab" closable="false" text="Pos (Abs)">
-                    <content>
-                        <ScrollPane fx:id="positionPane" fitToHeight="true" fitToWidth="true"/>
-                    </content>
-                </Tab>
-
-                <!-- Onglet Specific (contenu injecté par le code) -->
-                <Tab fx:id="specificTab" closable="false" text="Specific"/>
-
                 <!-- Onglet Condition -->
                 <Tab fx:id="conditionTab" closable="false" text="Cond. (None)">
                     <content>
