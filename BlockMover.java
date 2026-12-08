@@ -1,64 +1,58 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.Arrays;
 
-public class BlockMover {
-
-    public record MyObj(int index, String str) {}
+public class Decalage {
 
     /**
-     * Moves a block of 'length' consecutive elements starting at 'start'
-     * so that its first element ends up at index 'destination'.
+     * Déplace un bloc de {@code nombre} éléments consécutifs commençant à l'indice {@code debut}
+     * de sorte qu'il vienne toucher l'indice {@code cible} :
+     * <ul>
+     *   <li>vers la droite (cible > debut) : le dernier élément du bloc arrive à l'indice cible ;</li>
+     *   <li>vers la gauche (cible < debut) : le premier élément du bloc arrive à l'indice cible.</li>
+     * </ul>
+     * Les éléments situés entre le bloc et la cible glissent pour combler la place libérée.
      */
-    public static <T> void moveBlock(List<T> list, int start, int length, int destination) {
-        int n = list.size();
-        if (start < 0 || length < 0 || start + length > n
-                || destination < 0 || destination + length > n) {
-            throw new IllegalArgumentException("Parameters out of bounds");
-        }
-        if (destination == start || length == 0) return;
+    public static <T> void decaler(T[] tab, int debut, int nombre, int cible) {
+        int fin = debut + nombre - 1; // dernier indice du bloc
 
-        if (destination > start) {
-            // block moves right: rotate the affected range to the left
-            Collections.rotate(list.subList(start, destination + length), -length);
+        if (nombre <= 0 || debut < 0 || fin >= tab.length || cible < 0 || cible >= tab.length) {
+            throw new IllegalArgumentException(
+                "Paramètres invalides : debut=" + debut + ", nombre=" + nombre + ", cible=" + cible);
+        }
+
+        // Cible à l'intérieur du bloc : rien à déplacer
+        if (cible >= debut && cible <= fin) {
+            return;
+        }
+
+        // Sauvegarde du bloc à déplacer
+        T[] bloc = Arrays.copyOfRange(tab, debut, fin + 1);
+
+        if (cible > fin) {
+            // Décalage vers la droite : les éléments [fin+1 .. cible] reculent de 'nombre' cases
+            System.arraycopy(tab, fin + 1, tab, debut, cible - fin);
+            // Le bloc se termine à l'indice cible
+            System.arraycopy(bloc, 0, tab, cible - nombre + 1, nombre);
         } else {
-            // block moves left: rotate the affected range to the right
-            Collections.rotate(list.subList(destination, start + length), length);
+            // Décalage vers la gauche : les éléments [cible .. debut-1] avancent de 'nombre' cases
+            System.arraycopy(tab, cible, tab, cible + nombre, debut - cible);
+            // Le bloc commence à l'indice cible
+            System.arraycopy(bloc, 0, tab, cible, nombre);
         }
     }
 
-    /** Re-indexes the whole list: index = position in the list. */
-    public static void reindex(List<MyObj> list) {
-        reindex(list, 0, list.size());
-    }
-
-    /** Re-indexes only the range [from, to). */
-    public static void reindex(List<MyObj> list, int from, int to) {
-        for (int i = from; i < to; i++) {
-            MyObj o = list.get(i);
-            if (o.index() != i) {
-                list.set(i, new MyObj(i, o.str()));
-            }
-        }
-    }
-
-    /** Moves the block, then re-indexes only the affected range. */
-    public static void moveAndReindex(List<MyObj> list, int start, int length, int destination) {
-        moveBlock(list, start, length, destination);
-        int from = Math.min(start, destination);
-        int to = Math.max(start, destination) + length;
-        reindex(list, from, to);
+    private static String[] tableauInitial() {
+        return new String[] {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"};
     }
 
     public static void main(String[] args) {
-        String letters = "ABCDEFGHIJK";
-        List<MyObj> list = new ArrayList<>();
-        for (int i = 0; i < letters.length(); i++) {
-            list.add(new MyObj(i, String.valueOf(letters.charAt(i))));
-        }
+        String[] t1 = tableauInitial();
+        decaler(t1, 1, 3, 10);
+        System.out.println("decaler(1, 3, 10) -> " + Arrays.toString(t1));
+        // Attendu : [A, E, F, G, H, I, J, K, B, C, D]
 
-        moveAndReindex(list, 2, 3, 6);
-
-        list.forEach(System.out::println);
+        String[] t2 = tableauInitial();
+        decaler(t2, 7, 3, 1);
+        System.out.println("decaler(7, 3, 1)  -> " + Arrays.toString(t2));
+        // Attendu : [A, H, I, J, B, C, D, E, F, G, K]
     }
 }
