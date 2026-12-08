@@ -1,4 +1,7 @@
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class Decalage {
 
@@ -11,48 +14,59 @@ public class Decalage {
      * </ul>
      * Les éléments situés entre le bloc et la cible glissent pour combler la place libérée.
      */
-    public static <T> void decaler(T[] tab, int debut, int nombre, int cible) {
+    static <T> void decaler(List<T> tab, int debut, int nombre, int cible) {
         int fin = debut + nombre - 1; // dernier indice du bloc
 
-        if (nombre <= 0 || debut < 0 || fin >= tab.length || cible < 0 || cible >= tab.length) {
+        if (nombre <= 0 || debut < 0 || fin >= tab.size() || cible < 0 || cible >= tab.size()) {
             throw new IllegalArgumentException(
                 "Paramètres invalides : debut=" + debut + ", nombre=" + nombre + ", cible=" + cible);
         }
 
-        // Cible à l'intérieur du bloc : rien à déplacer
-        if (cible >= debut && cible <= fin) {
-            return;
-        }
-
-        // Sauvegarde du bloc à déplacer
-        T[] bloc = Arrays.copyOfRange(tab, debut, fin + 1);
-
         if (cible > fin) {
-            // Décalage vers la droite : les éléments [fin+1 .. cible] reculent de 'nombre' cases
-            System.arraycopy(tab, fin + 1, tab, debut, cible - fin);
-            // Le bloc se termine à l'indice cible
-            System.arraycopy(bloc, 0, tab, cible - nombre + 1, nombre);
-        } else {
-            // Décalage vers la gauche : les éléments [cible .. debut-1] avancent de 'nombre' cases
-            System.arraycopy(tab, cible, tab, cible + nombre, debut - cible);
-            // Le bloc commence à l'indice cible
-            System.arraycopy(bloc, 0, tab, cible, nombre);
+            // Vers la droite : rotation à gauche de [debut .. cible]
+            Collections.rotate(tab.subList(debut, cible + 1), -nombre);
+        } else if (cible < debut) {
+            // Vers la gauche : rotation à droite de [cible .. fin]
+            Collections.rotate(tab.subList(cible, fin + 1), nombre);
         }
+        // Cible à l'intérieur du bloc : rien à faire
     }
 
-    private static String[] tableauInitial() {
-        return new String[] {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"};
+    /** Version tableau : délègue à la version List via Arrays.asList (vue sur le tableau). */
+    static <T> void decaler(T[] tab, int debut, int nombre, int cible) {
+        decaler(Arrays.asList(tab), debut, nombre, cible);
+    }
+
+    private static List<String> listeInitiale() {
+        return new ArrayList<>(List.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"));
+    }
+
+    private static void verifier(String libelle, List<String> obtenu, List<String> attendu) {
+        String statut = obtenu.equals(attendu) ? "OK" : "ÉCHEC (attendu " + attendu + ")";
+        System.out.println(libelle + " -> " + obtenu + "  " + statut);
     }
 
     public static void main(String[] args) {
-        String[] t1 = tableauInitial();
-        decaler(t1, 1, 3, 10);
-        System.out.println("decaler(1, 3, 10) -> " + Arrays.toString(t1));
-        // Attendu : [A, E, F, G, H, I, J, K, B, C, D]
+        // Version List
+        List<String> l1 = listeInitiale();
+        decaler(l1, 1, 3, 10);
+        verifier("List  decaler(1, 3, 10)", l1,
+                 List.of("A", "E", "F", "G", "H", "I", "J", "K", "B", "C", "D"));
 
-        String[] t2 = tableauInitial();
+        List<String> l2 = listeInitiale();
+        decaler(l2, 7, 3, 1);
+        verifier("List  decaler(7, 3, 1) ", l2,
+                 List.of("A", "H", "I", "J", "B", "C", "D", "E", "F", "G", "K"));
+
+        // Version tableau
+        String[] t1 = listeInitiale().toArray(new String[0]);
+        decaler(t1, 1, 3, 10);
+        verifier("Array decaler(1, 3, 10)", Arrays.asList(t1),
+                 List.of("A", "E", "F", "G", "H", "I", "J", "K", "B", "C", "D"));
+
+        String[] t2 = listeInitiale().toArray(new String[0]);
         decaler(t2, 7, 3, 1);
-        System.out.println("decaler(7, 3, 1)  -> " + Arrays.toString(t2));
-        // Attendu : [A, H, I, J, B, C, D, E, F, G, K]
+        verifier("Array decaler(7, 3, 1) ", Arrays.asList(t2),
+                 List.of("A", "H", "I", "J", "B", "C", "D", "E", "F", "G", "K"));
     }
 }
