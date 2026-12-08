@@ -3,70 +3,70 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class Decalage {
+public class BlockShift {
 
     /**
-     * Déplace un bloc de {@code nombre} éléments consécutifs commençant à l'indice {@code debut}
-     * de sorte qu'il vienne toucher l'indice {@code cible} :
+     * Moves a block of {@code count} consecutive elements starting at index {@code start}
+     * so that it reaches index {@code target}:
      * <ul>
-     *   <li>vers la droite (cible > debut) : le dernier élément du bloc arrive à l'indice cible ;</li>
-     *   <li>vers la gauche (cible < debut) : le premier élément du bloc arrive à l'indice cible.</li>
+     *   <li>to the right (target > start): the last element of the block lands at index target;</li>
+     *   <li>to the left (target < start): the first element of the block lands at index target.</li>
      * </ul>
-     * Les éléments situés entre le bloc et la cible glissent pour combler la place libérée.
+     * The elements between the block and the target slide over to fill the freed space.
      */
-    static <T> void decaler(List<T> tab, int debut, int nombre, int cible) {
-        int fin = debut + nombre - 1; // dernier indice du bloc
+    static <T> void shift(List<T> list, int start, int count, int target) {
+        int end = start + count - 1; // last index of the block
 
-        if (nombre <= 0 || debut < 0 || fin >= tab.size() || cible < 0 || cible >= tab.size()) {
+        if (count <= 0 || start < 0 || end >= list.size() || target < 0 || target >= list.size()) {
             throw new IllegalArgumentException(
-                "Paramètres invalides : debut=" + debut + ", nombre=" + nombre + ", cible=" + cible);
+                "Invalid arguments: start=" + start + ", count=" + count + ", target=" + target);
         }
 
-        if (cible > fin) {
-            // Vers la droite : rotation à gauche de [debut .. cible]
-            Collections.rotate(tab.subList(debut, cible + 1), -nombre);
-        } else if (cible < debut) {
-            // Vers la gauche : rotation à droite de [cible .. fin]
-            Collections.rotate(tab.subList(cible, fin + 1), nombre);
+        if (target > end) {
+            // Moving right: rotate [start .. target] to the left
+            Collections.rotate(list.subList(start, target + 1), -count);
+        } else if (target < start) {
+            // Moving left: rotate [target .. end] to the right
+            Collections.rotate(list.subList(target, end + 1), count);
         }
-        // Cible à l'intérieur du bloc : rien à faire
+        // Target inside the block: nothing to do
     }
 
-    /** Version tableau : délègue à la version List via Arrays.asList (vue sur le tableau). */
-    static <T> void decaler(T[] tab, int debut, int nombre, int cible) {
-        decaler(Arrays.asList(tab), debut, nombre, cible);
+    /** Array version: delegates to the List version via Arrays.asList (a view backed by the array). */
+    static <T> void shift(T[] array, int start, int count, int target) {
+        shift(Arrays.asList(array), start, count, target);
     }
 
-    private static List<String> listeInitiale() {
+    private static List<String> initialList() {
         return new ArrayList<>(List.of("A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"));
     }
 
-    private static void verifier(String libelle, List<String> obtenu, List<String> attendu) {
-        String statut = obtenu.equals(attendu) ? "OK" : "ÉCHEC (attendu " + attendu + ")";
-        System.out.println(libelle + " -> " + obtenu + "  " + statut);
+    private static void check(String label, List<String> actual, List<String> expected) {
+        String status = actual.equals(expected) ? "OK" : "FAILED (expected " + expected + ")";
+        System.out.println(label + " -> " + actual + "  " + status);
     }
 
     public static void main(String[] args) {
-        // Version List
-        List<String> l1 = listeInitiale();
-        decaler(l1, 1, 3, 10);
-        verifier("List  decaler(1, 3, 10)", l1,
-                 List.of("A", "E", "F", "G", "H", "I", "J", "K", "B", "C", "D"));
+        // List version
+        List<String> l1 = initialList();
+        shift(l1, 1, 3, 10);
+        check("List  shift(1, 3, 10)", l1,
+              List.of("A", "E", "F", "G", "H", "I", "J", "K", "B", "C", "D"));
 
-        List<String> l2 = listeInitiale();
-        decaler(l2, 7, 3, 1);
-        verifier("List  decaler(7, 3, 1) ", l2,
-                 List.of("A", "H", "I", "J", "B", "C", "D", "E", "F", "G", "K"));
+        List<String> l2 = initialList();
+        shift(l2, 7, 3, 1);
+        check("List  shift(7, 3, 1) ", l2,
+              List.of("A", "H", "I", "J", "B", "C", "D", "E", "F", "G", "K"));
 
-        // Version tableau
-        String[] t1 = listeInitiale().toArray(new String[0]);
-        decaler(t1, 1, 3, 10);
-        verifier("Array decaler(1, 3, 10)", Arrays.asList(t1),
-                 List.of("A", "E", "F", "G", "H", "I", "J", "K", "B", "C", "D"));
+        // Array version
+        String[] a1 = initialList().toArray(new String[0]);
+        shift(a1, 1, 3, 10);
+        check("Array shift(1, 3, 10)", Arrays.asList(a1),
+              List.of("A", "E", "F", "G", "H", "I", "J", "K", "B", "C", "D"));
 
-        String[] t2 = listeInitiale().toArray(new String[0]);
-        decaler(t2, 7, 3, 1);
-        verifier("Array decaler(7, 3, 1) ", Arrays.asList(t2),
-                 List.of("A", "H", "I", "J", "B", "C", "D", "E", "F", "G", "K"));
+        String[] a2 = initialList().toArray(new String[0]);
+        shift(a2, 7, 3, 1);
+        check("Array shift(7, 3, 1) ", Arrays.asList(a2),
+              List.of("A", "H", "I", "J", "B", "C", "D", "E", "F", "G", "K"));
     }
 }
